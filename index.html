@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Figure Lab: an animatronic figure programmer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Figure Lab</h1>
+    <p>Program a five-servo animatronic figure: pose it, set keys, add natural blinks, sync the beak to a voice, check every move against the joint's limits, and export a sketch for an Arduino.</p>
+  </header>
+  <main>
+    <div class="grid2">
+      <section class="card preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">Pip the lantern owl</h2>
+        <svg id="figure" viewBox="0 0 300 320" role="img" aria-label="Pip, an owl figure that moves with the show">
+          <defs>
+            <radialGradient id="lantern" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="250" cy="70" r="40" fill="url(#lantern)"></circle>
+          <rect x="40" y="280" width="220" height="10" rx="5" fill="#47508a"></rect>
+          <g id="body">
+            <ellipse cx="150" cy="215" rx="70" ry="70" fill="#3b4790"></ellipse>
+            <ellipse cx="150" cy="230" rx="42" ry="48" fill="#f4efe6" opacity=".85"></ellipse>
+            <g id="wing" transform="rotate(0 205 190)">
+              <path d="M205 175 Q 262 205 232 262 Q 212 240 200 205 Z" fill="#2b3577"></path>
+            </g>
+            <path d="M95 175 Q 40 205 68 262 Q 88 240 100 205 Z" fill="#2b3577"></path>
+          </g>
+          <g id="head" transform="rotate(0 150 140)">
+            <ellipse cx="150" cy="115" rx="70" ry="58" fill="#4a57a8"></ellipse>
+            <path d="M92 70 L 105 92 L 82 92 Z M208 70 L 195 92 L 218 92 Z" fill="#4a57a8"></path>
+            <g id="face" transform="translate(0 0)">
+              <circle cx="122" cy="110" r="22" fill="#f4efe6"></circle>
+              <circle cx="178" cy="110" r="22" fill="#f4efe6"></circle>
+              <circle cx="122" cy="112" r="10" fill="#0b1026"></circle>
+              <circle cx="178" cy="112" r="10" fill="#0b1026"></circle>
+              <rect id="lidL" x="98" y="86" width="48" height="0" fill="#4a57a8"></rect>
+              <rect id="lidR" x="154" y="86" width="48" height="0" fill="#4a57a8"></rect>
+              <path d="M140 130 L 160 130 L 150 146 Z" fill="#ffd27a"></path>
+              <g id="lowerBeak" transform="rotate(0 150 136)"><path d="M142 136 L 158 136 L 150 152 Z" fill="#ff8a97"></path></g>
+            </g>
+          </g>
+        </svg>
+        <div class="row">
+          <output id="time" class="time mono">0.00 s</output>
+          <button id="play" type="button">Play</button>
+          <input id="scrub" type="range" min="0" max="8" step="0.02" value="0" aria-label="Playhead">
+        </div>
+      </section>
+      <section class="card channels" aria-labelledby="channels-title">
+        <h2 id="channels-title">Channels</h2>
+        <p class="muted">Pick a channel, drag its slider to pose it, then set a key at the playhead.</p>
+        <table>
+          <thead><tr><th scope="col">Channel</th><th scope="col">Pose</th><th scope="col">Now</th><th scope="col">Keys</th><th scope="col"><span class="muted">Key</span></th></tr></thead>
+          <tbody id="channelRows"></tbody>
+        </table>
+        <div class="row">
+          <label>Ease for new keys
+            <select id="ease"><option value="ease">ease in and out</option><option value="linear">linear</option><option value="hold">hold</option></select>
+          </label>
+        </div>
+        <h2>Keys on <span id="selectedName"></span></h2>
+        <ul id="keyList" class="keys"></ul>
+      </section>
+    </div>
+    <section class="card" aria-labelledby="tools-title">
+      <h2 id="tools-title">Tools</h2>
+      <div class="row">
+        <label>Seed <input id="seed" type="number" value="1" min="1" max="9999"></label>
+        <button id="blinks" type="button" class="ghost">Add natural blinks</button>
+        <label>Lip-sync the beak to a voice clip <input id="audio" type="file" accept="audio/*"></label>
+        <button id="clear" type="button" class="ghost">Clear selected channel</button>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="checks-title">
+      <h2 id="checks-title">Safety checks</h2>
+      <p id="checksOk" class="ok">Every move is inside the joint limits and speeds.</p>
+      <ul id="problems" class="problems"></ul>
+    </section>
+    <section class="card" aria-labelledby="files-title">
+      <h2 id="files-title">Files</h2>
+      <div class="row">
+        <button id="exportIno" type="button">Download Arduino sketch</button>
+        <button id="save" type="button" class="ghost">Save show (.json)</button>
+        <label>Load a show <input id="file" type="file" accept="application/json,.json"></label>
+      </div>
+      <p id="message" class="muted" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="note">Pip is an original character. Audio clips are analyzed in the browser and never uploaded.</footer>
+  <script src="figure.js"></script>
+  <script src="examples/sample.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

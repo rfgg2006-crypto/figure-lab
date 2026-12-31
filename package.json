@@ -1,0 +1,9 @@
+{
+  "name": "figure-lab",
+  "version": "1.0.0",
+  "description": "A programmer for an animatronic figure with lip-sync and Arduino export.",
+  "author": "Rocío García",
+  "private": true,
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "devDependencies": { "jsdom": "^24.0.0" }
+}
